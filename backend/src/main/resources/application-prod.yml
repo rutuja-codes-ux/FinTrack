@@ -1,0 +1,25 @@
+# Production profile: strictly disables interactive API docs, SQL logs, and stack traces
+spring:
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+server:
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+
+logging:
+  level:
+    root: WARN
+    com.fintrack: INFO
+    org.springframework.security: WARN

@@ -1,0 +1,31 @@
+CREATE TABLE user_preferences (
+    id UUID PRIMARY KEY,
+    user_id UUID NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+    liquid_glass_enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    preset VARCHAR(30) NOT NULL DEFAULT 'balanced',
+    blur_intensity INTEGER NOT NULL DEFAULT 24,
+    opacity NUMERIC(4, 2) NOT NULL DEFAULT 0.56,
+    refraction_strength INTEGER NOT NULL DEFAULT 18,
+    saturation INTEGER NOT NULL DEFAULT 175,
+    brightness NUMERIC(4, 2) NOT NULL DEFAULT 1.04,
+    specular_intensity NUMERIC(4, 2) NOT NULL DEFAULT 0.65,
+    light_source_mode VARCHAR(20) NOT NULL DEFAULT 'pointer',
+    fixed_light_angle INTEGER NOT NULL DEFAULT 135,
+    noise_enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    dynamic_bg_mode VARCHAR(30) NOT NULL DEFAULT 'budget_reactive',
+    wallpaper VARCHAR(30) NOT NULL DEFAULT 'aurora',
+    accent_color VARCHAR(20) NOT NULL DEFAULT 'indigo',
+    corner_radius VARCHAR(20) NOT NULL DEFAULT 'rounded',
+    theme VARCHAR(20) NOT NULL DEFAULT 'system',
+    motion_mode VARCHAR(20) NOT NULL DEFAULT 'full',
+    haptics_enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    performance_mode VARCHAR(20) NOT NULL DEFAULT 'auto',
+    reduce_transparency BOOLEAN NOT NULL DEFAULT FALSE,
+    high_contrast BOOLEAN NOT NULL DEFAULT FALSE,
+    larger_text BOOLEAN NOT NULL DEFAULT FALSE,
+    apply_to_reports BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE NOT NULL
+);
+
+CREATE INDEX idx_user_preferences_user ON user_preferences(user_id);

@@ -1,0 +1,48 @@
+# Java, Maven, and Gradle
+target/
+build/
+.gradle/
+*.class
+
+# Node, Vite, and test output
+node_modules/
+dist/
+coverage/
+.vite/
+
+# IDE and editor files
+.idea/
+.vscode/
+*.iml
+
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+secrets/
+credentials/
+application-prod*.properties
+application-prod-secrets.*
+
+# Logs, uploads, local databases, and generated data
+*.log
+logs/
+uploads/
+**/data/
+*.db
+*.sqlite
+*.sqlite3
+*.mv.db
+*.lock.db
+*.hprof

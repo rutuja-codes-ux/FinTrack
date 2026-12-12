@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,100:14b8a6&height=220&section=header&text=FinTrack&fontSize=64&fontColor=ffffff&fontAlignY=38&desc=Personal%20Finance%20%26%20Expense%20Tracker&descSize=20&descAlignY=60" alt="FinTrack banner" width="100%"/>
+<img src="docs/banner.svg" alt="FinTrack banner" width="100%"/>
+
+<br/>
 
 **A mobile-first, installable PWA and Spring Boot 3 REST API for tracking money, planning budgets and understanding spending.**
 
@@ -18,24 +20,26 @@
 
 <br/>
 
-[Features](#-features) ·
-[Screenshots](#-screenshots) ·
-[Architecture](#-architecture) ·
-[Quick Start](#-quick-start) ·
-[API](#-api-overview) ·
-[Security](#-security) ·
-[Testing](#-testing) ·
-[Roadmap](#-roadmap)
+[Overview](#overview) ·
+[Features](#features) ·
+[Architecture](#architecture) ·
+[Tech Stack](#tech-stack) ·
+[Quick Start](#quick-start) ·
+[API](#api-overview) ·
+[Security](#security) ·
+[Testing](#testing) ·
+[Deployment](#deployment) ·
+[Roadmap](#roadmap)
 
 </div>
 
 ---
 
-## 📖 Overview
+## Overview
 
 FinTrack helps people see where their money goes and plan what to do next. It combines multi-wallet tracking, budgets with alerts, recurring bills, savings goals, bank CSV import and shared expense splitting in one responsive app that works on desktop and installs on a phone as a PWA.
 
-The backend is a layered Spring Boot REST API (Controller → Service → Repository → PostgreSQL) with JWT authentication, and the frontend is a React + TypeScript single-page app.
+The backend is a layered Spring Boot REST API (Controller, Service, Repository, PostgreSQL) with JWT authentication. The frontend is a React and TypeScript single-page app.
 
 <table>
 <tr>
@@ -48,17 +52,17 @@ The backend is a layered Spring Boot REST API (Controller → Service → Reposi
 
 ---
 
-## ✨ Features
+## Features
 
 ### Core financial management
 
 | Feature | What it does |
 |---|---|
-| **Authentication** | JWT access tokens with opaque refresh-token rotation and replay-theft detection, BCrypt hashing, forgot/reset password flow, per-IP sliding-window rate limiting on `/api/v1/auth/*` |
+| **Authentication and security** | JWT access tokens with opaque refresh-token rotation and replay-theft detection, BCrypt hashing, forgot and reset password flow, per-IP sliding-window rate limiting on `/api/v1/auth/*`, CORS and security headers |
 | **Multi-account wallets** | Track Cash, Bank, Credit/Debit Card and UPI accounts with multi-currency conversion and atomic transfers between accounts |
-| **Transactions ledger** | Income, expense and transfer CRUD, full-text search, filters (date range, category, account, amount), sorting, pagination, soft delete with a 5-second Undo, bulk delete/restore, optional receipt upload (PNG/JPEG/WEBP/PDF) |
-| **Custom categories** | Pre-seeded income and expense categories plus your own, with custom colors and icons |
-| **Budgets and alerts** | Overall monthly and per-category budgets with live progress bars, automatic 80% and 100% alerts in the Notification Center and optional email |
+| **Transactions ledger** | Income, expense and transfer CRUD, full-text search, filters by date range, category, account and amount, sorting and pagination, soft delete with a 5-second Undo, bulk delete and restore, optional receipt upload (PNG, JPEG, WEBP, PDF) |
+| **Custom categories** | Pre-seeded expense and income categories plus custom categories with your own colors and icons |
+| **Budgets and alerts** | Overall monthly and per-category budgets with live progress bars, automatic 80% and 100% threshold alerts in the Notification Center and optional email notifications |
 
 ### Advanced and daily-use capabilities
 
@@ -66,10 +70,10 @@ The backend is a layered Spring Boot REST API (Controller → Service → Reposi
 |---|---|
 | **Recurring transactions** | Rent, subscriptions and SIPs created automatically by a scheduler, with next-due reminders |
 | **Savings goals** | Target amount and date, progress tracking and projected completion |
-| **Spending analytics** | Month-over-month comparison, category trends, month-end spend forecast |
+| **Spending analytics** | Month-over-month comparison, category trends and month-end spend forecast |
 | **Bank CSV import** | Column mapping and automatic categorization rules |
-| **Shared expenses** | Split with friends and see who owes whom |
-| **Reports and export** | Monthly and category reports, export to CSV, Excel and PDF |
+| **Shared expenses** | Split costs with friends and see who owes whom |
+| **Reports and export** | Monthly and category reports with export to CSV, Excel and PDF |
 | **Notification Center** | Budget alerts, bill reminders and goal updates in one place |
 | **Data control** | Export all your data and delete your account at any time |
 
@@ -79,40 +83,16 @@ The backend is a layered Spring Boot REST API (Controller → Service → Reposi
 |---|---|
 | **Responsive design** | Collapsible sidebar and command palette on desktop, bottom tab bar and quick-add button on mobile |
 | **Light and dark mode** | System-aware theme with accent color options |
-| **Installable PWA** | Add to home screen and view recent data offline |
+| **Installable PWA** | Add to the home screen and view recent data offline |
 | **Accessibility** | Keyboard navigation, ARIA labels and WCAG AA contrast |
 
-> **Note:** delete any row above that is not in your final build, so the README only lists what the app really does.
-
 ---
 
-## 📸 Screenshots
-
-<div align="center">
-
-| Dashboard | Transactions |
-|:---:|:---:|
-| <img src="docs/screenshots/dashboard.png" alt="Dashboard" width="420"/> | <img src="docs/screenshots/transactions.png" alt="Transactions" width="420"/> |
-
-| Budgets | Analytics |
-|:---:|:---:|
-| <img src="docs/screenshots/budgets.png" alt="Budgets" width="420"/> | <img src="docs/screenshots/analytics.png" alt="Analytics" width="420"/> |
-
-| Mobile view |
-|:---:|
-| <img src="docs/screenshots/mobile.png" alt="Mobile view" width="240"/> |
-
-</div>
-
-> Put your real screenshots in `docs/screenshots/` with these file names. Remove this section until the images are added, so there are no broken image icons.
-
----
-
-## 🏗 Architecture
+## Architecture
 
 ```mermaid
 flowchart LR
-    A[React PWA<br/>TypeScript, Tailwind] -->|HTTPS REST + JWT| B[Spring Boot API]
+    A[React PWA<br/>TypeScript and Tailwind] -->|HTTPS REST and JWT| B[Spring Boot API]
     B --> C[Controllers]
     C --> D[Services]
     D --> E[Repositories<br/>Spring Data JPA]
@@ -121,10 +101,12 @@ flowchart LR
     D --> H[Email and file storage]
 ```
 
-**Backend design:** Controller → Service → Repository → Database, DTOs instead of exposing entities, a global exception handler with a consistent error format, Bean Validation on input, pagination and sorting on list endpoints, and Flyway migrations for the schema.
+**Backend design:** Controller, Service, Repository, Database layers. DTOs instead of exposing entities, a global exception handler with a consistent error format, Bean Validation on input, pagination and sorting on list endpoints, and Flyway migrations for the schema.
 
 <details>
 <summary><b>Database design (click to expand)</b></summary>
+
+<br/>
 
 ```mermaid
 erDiagram
@@ -147,7 +129,7 @@ All queries are scoped to the authenticated user, with indexes on `user_id`, `da
 
 ---
 
-## 🧰 Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 |---|---|
@@ -159,11 +141,11 @@ All queries are scoped to the authenticated user, with indexes on `user_id`, `da
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
-- Docker and Docker Compose, **or** Java 17+, Node.js 18+ and PostgreSQL
+Docker and Docker Compose, or Java 17+, Node.js 18+ and PostgreSQL.
 
 ### Run with Docker (recommended)
 
@@ -174,7 +156,7 @@ cp .env.example .env
 docker compose up --build
 ```
 
-Then open the app in your browser and the API docs at `http://localhost:8080/swagger-ui.html`.
+Open the app in your browser. API documentation is available at `http://localhost:8080/swagger-ui.html`.
 
 ### Run without Docker
 
@@ -189,99 +171,106 @@ npm install
 npm run dev
 ```
 
-<details>
-<summary><b>Environment variables</b></summary>
+### Environment variables
+
+Copy `.env.example` to `.env` and fill in your own values. Never commit the `.env` file.
 
 | Variable | Description |
 |---|---|
 | `DB_URL` | PostgreSQL connection URL |
-| `DB_USERNAME` / `DB_PASSWORD` | Database credentials |
+| `DB_USERNAME` and `DB_PASSWORD` | Database credentials |
 | `JWT_SECRET` | Secret used to sign access tokens |
-| `MAIL_HOST` / `MAIL_USERNAME` / `MAIL_PASSWORD` | Email settings for password reset and alerts |
-
-Copy `.env.example` to `.env` and fill in your own values. Never commit `.env`.
-
-</details>
-
-> Check the ports and variable names above against your `docker-compose.yml` and `.env.example`, and correct them if they differ.
+| `MAIL_HOST`, `MAIL_USERNAME`, `MAIL_PASSWORD` | Email settings for password reset and alerts |
 
 ---
 
-## 🔌 API Overview
+## API Overview
 
-Interactive documentation is available in Swagger UI at `/swagger-ui.html` when the backend is running.
+Interactive documentation is available in Swagger UI at `/swagger-ui.html` when the backend is running locally.
 
 | Area | Example endpoints |
 |---|---|
 | **Auth** | `POST /api/v1/auth/register`, `/login`, `/refresh`, `/logout`, `/forgot-password`, `/reset-password` |
-| **Accounts** | `GET/POST /api/v1/accounts`, `POST /api/v1/accounts/transfer` |
-| **Transactions** | `GET/POST /api/v1/transactions`, `PUT/DELETE /api/v1/transactions/{id}` |
-| **Categories** | `GET/POST /api/v1/categories` |
-| **Budgets** | `GET/POST /api/v1/budgets` |
+| **Accounts** | `GET` and `POST /api/v1/accounts`, `POST /api/v1/accounts/transfer` |
+| **Transactions** | `GET` and `POST /api/v1/transactions`, `PUT` and `DELETE /api/v1/transactions/{id}` |
+| **Categories** | `GET` and `POST /api/v1/categories` |
+| **Budgets** | `GET` and `POST /api/v1/budgets` |
 | **Analytics and reports** | `GET /api/v1/analytics/*`, `GET /api/v1/reports/*` |
 
 ---
 
-## 🔒 Security
+## Security
 
 - JWT access tokens with refresh-token rotation and replay-theft detection
 - BCrypt password hashing
 - Per-IP rate limiting on authentication endpoints
-- Every query scoped to the authenticated user (no cross-user data access)
+- Every query scoped to the authenticated user, so no cross-user data access
 - Input validation, CORS configuration and security headers
-- Secrets only through environment variables, none in the repository
+- Secrets provided only through environment variables, none stored in the repository
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ```bash
 # Backend
-cd backend && ./mvnw test
+cd backend
+./mvnw test
 
 # Frontend
-cd frontend && npm test
+cd frontend
+npm test
 ```
 
-Backend tests use JUnit 5, Mockito and Testcontainers. Add your real test count and coverage here after running them.
+Backend tests use JUnit 5, Mockito and Testcontainers. Frontend tests use Vitest and React Testing Library.
 
 ---
 
-## 📁 Project Structure
+## Deployment
+
+| Part | Platform |
+|---|---|
+| Frontend (React) | Vercel |
+| Backend (Spring Boot, Docker) | Render |
+| Database | Managed PostgreSQL (Neon or Render) |
+
+The backend is configured through environment variables, and the frontend reads the API address from `VITE_API_URL`.
+
+---
+
+## Project Structure
 
 ```text
 FinTrack/
-├── backend/            Spring Boot API (controller, service, repository, dto, config)
-├── frontend/           React + TypeScript PWA
-├── docs/               Screenshots and extra documentation
-├── docker-compose.yml  App, database and frontend services
-└── .github/workflows/  CI pipeline
+├── backend/             Spring Boot API (controller, service, repository, dto, config)
+├── frontend/            React and TypeScript PWA
+├── docs/                Banner and documentation assets
+├── docker-compose.yml   App, database and frontend services
+└── .github/workflows/   CI pipeline
 ```
 
 ---
 
-## 🗺 Roadmap
+## Roadmap
 
-- [x] Authentication, wallets, transactions, categories
+- [x] Authentication, wallets, transactions and categories
 - [x] Budgets with alerts
-- [x] Recurring transactions, goals, analytics
+- [x] Recurring transactions, goals and analytics
 - [x] CSV import and export
 - [x] Shared expenses
-- [ ] Bank SMS / UPI message parser
+- [ ] Bank SMS and UPI message parser
 - [ ] Receipt scanning (OCR)
 - [ ] Weekly email digest
 
-> Tick or remove items so the list matches what is really built.
-
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions and suggestions are welcome. Open an issue to discuss a change, then submit a pull request.
 
 ---
 
-## 👩‍💻 Author
+## Author
 
 **Rutuja Jadhav**
 
@@ -291,8 +280,6 @@ Licensed under the [MIT License](LICENSE).
 
 <div align="center">
 
-If you found this project useful, consider giving it a ⭐
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:14b8a6,100:0f172a&height=100&section=footer" width="100%" alt=""/>
+If you found this project useful, consider giving it a star.
 
 </div>

@@ -1,0 +1,411 @@
+{
+  "info": {
+    "name": "FinTrack API v1",
+    "_postman_id": "fintrack-api-v1-collection",
+    "description": "Personal Finance & Expense Tracker REST API collection (JWT Bearer Auth + Refresh Rotation).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/v1" },
+    { "key": "accessToken", "value": "" },
+    { "key": "refreshToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Alex Morgan\",\n  \"email\": \"alex@fintrack.io\",\n  \"password\": \"StrongPass123!\",\n  \"defaultCurrency\": \"USD\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alex@fintrack.io\",\n  \"password\": \"StrongPass123!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/refresh",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/users/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Guest Access & Scenario Planner",
+      "item": [
+        {
+          "name": "Continue as Guest (24h Isolated Session)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/guest?currency=INR"
+          }
+        },
+        {
+          "name": "Upgrade Guest Account in Place",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/auth/guest/upgrade",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@fintrack.io\",\n  \"password\": \"StrongPass123!\",\n  \"fullName\": \"Aarav Mehta\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Simulate Financial Scenario",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/scenarios/simulate",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scenarioType\": \"BUDGET_CUT\",\n  \"cutPercent\": 20\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Accounts & Categories",
+      "item": [
+        {
+          "name": "List Accounts",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/accounts"
+          }
+        },
+        {
+          "name": "List Categories",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/categories"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transactions",
+      "item": [
+        {
+          "name": "Search Transactions",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/transactions?page=0&size=20&sortBy=transactionDate&direction=DESC"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Budgets & Analytics",
+      "item": [
+        {
+          "name": "Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/analytics/dashboard"
+          }
+        },
+        {
+          "name": "Spending Analytics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/analytics/spending"
+          }
+        },
+        {
+          "name": "List Budgets",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/budgets"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Recurring, Goals, Splits & Exports",
+      "item": [
+        {
+          "name": "List Recurring Rules",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/recurring"
+          }
+        },
+        {
+          "name": "List Savings Goals",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/goals"
+          }
+        },
+        {
+          "name": "List Split Groups",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/splits/groups"
+          }
+        },
+        {
+          "name": "Export PDF Statement",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/import-export/export/pdf"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Smart Parsers & Safe-to-Spend",
+      "item": [
+        {
+          "name": "Get Safe-to-Spend",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/analytics/safe-to-spend"
+          }
+        },
+        {
+          "name": "Parse Natural Language",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/smart/parse-text",
+            "body": { "mode": "raw", "raw": "{\n  \"text\": \"chai 40 upi yesterday\"\n}" }
+          }
+        },
+        {
+          "name": "Parse Bank / UPI SMS",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/smart/parse-sms",
+            "body": { "mode": "raw", "raw": "{\n  \"text\": \"Rs 499.00 debited via UPI to VPA swiggy@icici (Swiggy) on 12-10-2026\"\n}" }
+          }
+        },
+        {
+          "name": "List Learned Merchants",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/smart/merchants"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bills, Subscriptions, Cards & Loans",
+      "item": [
+        {
+          "name": "List Bills",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/bills"
+          }
+        },
+        {
+          "name": "Detect Subscriptions",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/subscriptions/detect"
+          }
+        },
+        {
+          "name": "List Credit Cards",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/cards-loans/cards"
+          }
+        },
+        {
+          "name": "List Loans / EMIs",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/cards-loans/loans"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Net Worth, Health Score & Digests",
+      "item": [
+        {
+          "name": "Net Worth Summary",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/wealth/net-worth"
+          }
+        },
+        {
+          "name": "Financial Health Score",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/wealth/health-score"
+          }
+        },
+        {
+          "name": "Weekly / Monthly Digest",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/wealth/digest?period=weekly"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tax Helper & Privacy Security",
+      "item": [
+        {
+          "name": "India Tax Summary",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/tax/summary"
+          }
+        },
+        {
+          "name": "Export Tax CSV",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/tax/export"
+          }
+        },
+        {
+          "name": "Security & App Lock Status",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/security/status"
+          }
+        },
+        {
+          "name": "Active Sessions / Devices",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/security/sessions"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Professional Reports Center & LiquidGlass Preferences",
+      "item": [
+        {
+          "name": "Get User Liquid Glass Preferences",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/users/me/preferences"
+          }
+        },
+        {
+          "name": "Generate Monthly Statement",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/reports/MONTHLY_STATEMENT"
+          }
+        },
+        {
+          "name": "Custom Filtered Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/reports/custom",
+            "body": { "mode": "raw", "raw": "{\n  \"customTitle\": \"Custom Audit\",\n  \"chartTypes\": [\"DONUT\", \"AREA\"]\n}" }
+          }
+        },
+        {
+          "name": "Export Report PDF",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/reports/MONTHLY_STATEMENT/export?format=pdf"
+          }
+        },
+        {
+          "name": "List Report Templates",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/reports/templates"
+          }
+        },
+        {
+          "name": "Create Shareable Report Link",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/reports/share?type=MONTHLY_STATEMENT&expiryHours=48"
+          }
+        }
+      ]
+    }
+  ]
+}

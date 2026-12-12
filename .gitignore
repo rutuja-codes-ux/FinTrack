@@ -9,6 +9,7 @@ node_modules/
 dist/
 coverage/
 .vite/
+*.tsbuildinfo
 
 # IDE and editor files
 .idea/

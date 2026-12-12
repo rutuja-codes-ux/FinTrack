@@ -1,0 +1,301 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 215 35% 96%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --primary: 243 75% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 32% 93%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 214 30% 92%;
+    --muted-foreground: 215 20% 38%;
+    --border: 214 28% 87%;
+    --input: 214 28% 85%;
+    --ring: 243 75% 58%;
+    --destructive: 0 84% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --radius: 1.15rem;
+
+    /* LiquidGlass dynamic CSS custom properties (overridden live by ThemeManager) */
+    --glass-blur: 24px;
+    --glass-opacity: 0.56;
+    --glass-refraction: 18;
+    --glass-saturation: 175%;
+    --glass-brightness: 1.04;
+    --glass-specular-intensity: 0.65;
+    --glass-light-angle: 135deg;
+    --glass-radius: 1.15rem;
+
+    /* LiquidGlass tokens (light) */
+    --glass-bg: rgba(255, 255, 255, 0.56);
+    --glass-bg-elevated: rgba(255, 255, 255, 0.74);
+    --glass-bg-subtle: rgba(255, 255, 255, 0.42);
+    --glass-rim-top: rgba(255, 255, 255, 0.88);
+    --glass-rim-bottom: rgba(255, 255, 255, 0.24);
+    --glass-shadow: 0 12px 36px -8px rgba(15, 23, 42, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+    --glass-inner: inset 0 1px 0 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 0 rgba(15, 23, 42, 0.05);
+    --glass-specular: rgba(255, 255, 255, 0.55);
+  }
+
+  .dark {
+    --background: 232 22% 7%;
+    --foreground: 210 40% 98%;
+    --card: 232 18% 11%;
+    --card-foreground: 210 40% 98%;
+    --primary: 243 80% 66%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 232 16% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 232 16% 16%;
+    --muted-foreground: 215 20% 70%;
+    --border: 232 14% 21%;
+    --input: 232 14% 22%;
+    --ring: 243 80% 66%;
+    --destructive: 0 72% 54%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* LiquidGlass tokens (dark) */
+    --glass-bg: rgba(18, 22, 38, 0.58);
+    --glass-bg-elevated: rgba(22, 27, 46, 0.78);
+    --glass-bg-subtle: rgba(18, 22, 38, 0.40);
+    --glass-rim-top: rgba(255, 255, 255, 0.28);
+    --glass-rim-bottom: rgba(255, 255, 255, 0.05);
+    --glass-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.55), 0 4px 14px -2px rgba(0, 0, 0, 0.35);
+    --glass-inner: inset 0 1px 0 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 0 rgba(0, 0, 0, 0.25);
+    --glass-specular: rgba(255, 255, 255, 0.18);
+  }
+
+  .amoled {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 5%;
+    --card-foreground: 0 0% 98%;
+    --secondary: 0 0% 10%;
+    --muted: 0 0% 9%;
+    --muted-foreground: 215 16% 68%;
+    --border: 0 0% 16%;
+    --input: 0 0% 14%;
+
+    --glass-bg: rgba(10, 10, 14, 0.72);
+    --glass-bg-elevated: rgba(14, 14, 20, 0.88);
+    --glass-bg-subtle: rgba(8, 8, 12, 0.55);
+    --glass-rim-top: rgba(255, 255, 255, 0.24);
+    --glass-rim-bottom: rgba(255, 255, 255, 0.04);
+  }
+
+  /* Accent color overrides */
+  [data-accent='indigo'] {
+    --primary: 243 75% 59%;
+    --ring: 243 75% 59%;
+  }
+  [data-accent='emerald'] {
+    --primary: 160 84% 39%;
+    --ring: 160 84% 39%;
+  }
+  [data-accent='rose'] {
+    --primary: 347 77% 50%;
+    --ring: 347 77% 50%;
+  }
+  [data-accent='amber'] {
+    --primary: 32 95% 44%;
+    --ring: 32 95% 44%;
+  }
+  [data-accent='cyan'] {
+    --primary: 189 94% 38%;
+    --ring: 189 94% 38%;
+  }
+  [data-accent='violet'] {
+    --primary: 263 70% 54%;
+    --ring: 263 70% 54%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+  /* Glass surface material layers driven by root CSS custom properties */
+  .liquid-glass {
+    position: relative;
+    border-radius: var(--glass-radius, 1.15rem);
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur, 24px)) saturate(var(--glass-saturation, 175%)) brightness(var(--glass-brightness, 1.04));
+    -webkit-backdrop-filter: blur(var(--glass-blur, 24px)) saturate(var(--glass-saturation, 175%)) brightness(var(--glass-brightness, 1.04));
+    box-shadow: var(--glass-shadow), var(--glass-inner);
+    border: 1px solid transparent;
+  }
+
+  .liquid-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(var(--glass-light-angle, 135deg), var(--glass-rim-top) 0%, var(--glass-rim-bottom) 60%, var(--glass-rim-top) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .liquid-glass-elevated {
+    background: var(--glass-bg-elevated);
+    backdrop-filter: blur(calc(var(--glass-blur, 24px) + 8px)) saturate(var(--glass-saturation, 180%)) brightness(var(--glass-brightness, 1.05));
+    -webkit-backdrop-filter: blur(calc(var(--glass-blur, 24px) + 8px)) saturate(var(--glass-saturation, 180%)) brightness(var(--glass-brightness, 1.05));
+  }
+
+  .liquid-glass-subtle {
+    background: var(--glass-bg-subtle);
+    backdrop-filter: blur(calc(var(--glass-blur, 24px) * 0.75)) saturate(var(--glass-saturation, 160%));
+    -webkit-backdrop-filter: blur(calc(var(--glass-blur, 24px) * 0.75)) saturate(var(--glass-saturation, 160%));
+  }
+
+  /* Subtle procedural grain for optical glass realism */
+  .liquid-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  }
+}
+
+.no-noise .liquid-noise {
+  background-image: none !important;
+}
+
+/* Chromium SVG lens refraction (guarded via JS supportsSvgBackdropFilter) */
+.liquid-refract-active {
+  backdrop-filter: url(#liquid-glass-refract) blur(var(--glass-blur, 26px)) saturate(var(--glass-saturation, 175%)) brightness(var(--glass-brightness, 1.05));
+}
+
+/* Liquid Glass master toggle OFF fallback */
+.glass-off .liquid-glass,
+.glass-off .liquid-glass-elevated,
+.glass-off .liquid-glass-subtle,
+.glass-off .liquid-refract-active {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: hsl(var(--card)) !important;
+  border-color: hsl(var(--border)) !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+}
+
+.larger-text {
+  font-size: 17.5px;
+}
+
+.motion-off *,
+.motion-off *::before,
+.motion-off *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* Prevent >3 simultaneous stacked backdrop-filters inside glass surfaces for 60fps performance */
+.liquid-glass .liquid-glass,
+.liquid-glass .liquid-glass-subtle,
+.liquid-glass [class*="backdrop-blur"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Reduce Transparency / Lite mode solid fallback */
+.reduce-transparency .liquid-glass,
+.reduce-transparency .liquid-glass-elevated,
+.reduce-transparency .liquid-glass-subtle,
+.reduce-transparency .liquid-refract-active,
+.reduce-transparency [class*="backdrop-blur"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: hsl(var(--card)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* Keep the hero wallet gradient high-contrast across light, dark, AMOLED, and reduce-transparency modes */
+.hero-wallet-card,
+.reduce-transparency .hero-wallet-card {
+  background: linear-gradient(135deg, #3730a3 0%, hsl(var(--primary)) 54%, #0e7490 100%) !important;
+}
+
+.lite-mode .liquid-refract-active {
+  backdrop-filter: blur(16px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+}
+
+.lite-mode .animate-mesh-a,
+.lite-mode .animate-mesh-b,
+.reduced-motion .animate-mesh-a,
+.reduced-motion .animate-mesh-b {
+  animation: none !important;
+}
+
+.high-contrast .liquid-glass,
+.high-contrast .liquid-glass-elevated {
+  border-color: hsl(var(--foreground) / 0.35) !important;
+}
+
+/* Adaptive WCAG scrim behind text over vibrant backdrops */
+.glass-scrim {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.08) 100%);
+}
+.dark .glass-scrim {
+  background: linear-gradient(180deg, rgba(5, 8, 18, 0.42) 0%, rgba(5, 8, 18, 0.22) 100%);
+}
+
+.glass-panel {
+  @apply liquid-glass rounded-2xl;
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@keyframes meshFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, -5%, 0) scale(1.08); }
+}
+
+@keyframes meshFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.04); }
+  50% { transform: translate3d(-5%, 4%, 0) scale(0.96); }
+}
+
+.animate-mesh-a {
+  animation: meshFloatA 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-mesh-b {
+  animation: meshFloatB 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mesh-a,
+  .animate-mesh-b {
+    animation: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full;
+}

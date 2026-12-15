@@ -68,6 +68,9 @@ springdoc:
     tags-sorter: alpha
 
 management:
+  health:
+    mail:
+      enabled: ${MAIL_ENABLED:false}
   endpoints:
     web:
       exposure:

@@ -92,12 +92,23 @@ api.interceptors.response.use(
 
 export function getApiErrorMessage(err: unknown): string {
   if (axios.isAxiosError(err)) {
-    const data = err.response?.data as { message?: string; fieldErrors?: Record<string, string> } | undefined;
-    if (data?.fieldErrors) {
-      const first = Object.values(data.fieldErrors)[0];
-      if (first) return first;
+    if (!err.response) {
+      return 'Unable to reach the FinTrack server. Please check your connection and try again.';
     }
-    if (data?.message) return data.message;
+    const data = err.response.data as { message?: string; fieldErrors?: Record<string, string> } | string | undefined;
+    if (data && typeof data === 'object') {
+      if (data.fieldErrors) {
+        const first = Object.values(data.fieldErrors)[0];
+        if (first) return first;
+      }
+      if (data.message) return data.message;
+    }
+    if (err.response.status === 404 || err.response.status === 405) {
+      return 'The FinTrack API endpoint is unavailable. Please try again shortly.';
+    }
+    if (err.response.status >= 500) {
+      return 'The FinTrack server encountered an error. Please try again in a moment.';
+    }
   }
   return 'Something went wrong. Please try again.';
 }
